@@ -22,18 +22,29 @@ read it before every edit, and commit and push it whenever it changes.
    Writes `raw/<clip>_transcript/phrases.txt` (read this to decide the cut: one phrase per
    pause, with word ids, gaps, and `[?word]` where Whisper was unsure), `words.json`,
    `transcript.json`.
-2. Levels: `.venv/bin/python tools/levels.py <clip> --silences` or `--at 3.2 7.8`.
-3. Cut: write `edits/<name>/keep.json` (parts to keep, by word id or time), then
-   `.venv/bin/python tools/cut.py raw/<clip> edits/<name>/keep.json --words raw/<clip>_transcript/words.json --out edits/<name>/cut`.
+2. Align: `.venv/bin/python tools/align.py raw/<clip> raw/<clip>_transcript/words.json`.
+   Whisper starts the word after a pause too early and drifts in long stretches; this pins
+   every word to the real speech in the sound and writes `aligned.json`. Cut with that file.
+3. Levels: `.venv/bin/python tools/levels.py <clip> --silences` or `--at 3.2 7.8`.
+4. Cut: write `edits/<name>/keep.json` (parts to keep, by word id or time), then
+   `.venv/bin/python tools/cut.py raw/<clip> edits/<name>/keep.json --words raw/<clip>_transcript/aligned.json --out edits/<name>/cut`.
    Run with `--dry-run` first and read `joins.txt`: every join with the words either side and
    the sound level at both cut points. Fix anything marked CHECK before encoding.
-4. Project: `tools/hf.sh init edits/<name>/video --non-interactive --video edits/<name>/cut/cut.mp4 --skip-transcribe --skip-skills`
-   (add `--resolution portrait` if the canvas should be forced vertical). Captions use
-   `edits/<name>/cut/transcript.json`, which is already re-timed to the cut.
-5. Gate: `tools/hf.sh lint edits/<name>/video` (0 errors) and `tools/hf.sh check edits/<name>/video` (passed).
+   `cut/cuts.json` keeps every part's source times, so the same cut can be re-run by time on a
+   full-quality copy of the clip.
+5. Project: `tools/hf.sh init edits/<name>/video --non-interactive --video edits/<name>/cut/cut.mp4 --skip-transcribe --skip-skills`
+   (add `--resolution portrait` if the canvas should be forced vertical), then move `cut.mp4`
+   into the project's `assets/` and set `data-fps` on the root to the clip's frame rate.
+6. Captions: write `edits/<name>/captions.json` (text fixes by word id of the CUT transcript;
+   null merges a word into the one before), then
+   `.venv/bin/python tools/captions.py edits/<name>/cut/transcript.json --fixes edits/<name>/captions.json --out edits/<name>/video/compositions/captions.html`
+   and mount it in `index.html` with `data-track-kind="captions"`. Default look: one line,
+   2 to 4 words, Black Cherry pill, Porcelain text, the spoken word in Lemon, in the band just
+   under the chin (y 1120 to 1240 on 1080x1920). Example edit: `edits/20261216_203045/`.
+7. Gate: `tools/hf.sh lint edits/<name>/video` (0 errors) and `tools/hf.sh check edits/<name>/video --safe-zone reels` (passed).
    `tools/hf.sh snapshot edits/<name>/video --at 1.5,4` for frames to look at.
-6. Render: `tools/hf.sh render edits/<name>/video --quality draft`, and only after approval
-   `--quality delivery`.
+8. Render: `tools/hf.sh render edits/<name>/video --quality draft -o edits/<name>/video/renders/draft.mp4`,
+   and only after approval `--quality delivery`.
 
 ## Notes
 

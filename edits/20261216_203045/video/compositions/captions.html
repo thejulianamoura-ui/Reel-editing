@@ -1,0 +1,110 @@
+<template>
+  <style>
+    #captions {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .cap-stage {
+      position: absolute;
+      left: 120px;
+      right: 192px;
+      top: 1120px;
+      height: 120px;
+      z-index: 20;
+    }
+    .cap-group {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+    }
+    .cap-pill {
+      opacity: 0;
+      white-space: nowrap;
+      padding: 12px 36px 16px;
+      border-radius: 9999px;
+      background: #2E1B2C;
+      box-shadow: 0 6px 0 #8A2546;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      color: #FFF9F1;
+    }
+    .cap-word {
+      display: inline-block;
+      color: color-mix(in srgb, #FFF9F1 62%, #2E1B2C);
+    }
+    .cap-word.is-active,
+    .cap-word.cap-emph {
+      color: #F2ED84;
+    }
+    .cap-word.is-spoken {
+      color: #FFF9F1;
+    }
+    .cap-word.cap-emph.is-spoken {
+      color: #F2ED84;
+    }
+  </style>
+  <div id="captions" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div class="cap-stage">
+      <div class="cap-group" id="cap-g0"><div class="cap-pill" id="cap-p0" style="font-size: 63px"><span class="cap-word" id="cap-w0-0">I</span> <span class="cap-word" id="cap-w0-1">pasted</span> <span class="cap-word" id="cap-w0-2">one</span> <span class="cap-word" id="cap-w0-3">prompt,</span></div></div>
+      <div class="cap-group" id="cap-g1"><div class="cap-pill" id="cap-p1" style="font-size: 72px"><span class="cap-word" id="cap-w1-0">and</span> <span class="cap-word" id="cap-w1-1">Claude</span> <span class="cap-word" id="cap-w1-2">set</span> <span class="cap-word" id="cap-w1-3">up</span></div></div>
+      <div class="cap-group" id="cap-g2"><div class="cap-pill" id="cap-p2" style="font-size: 72px"><span class="cap-word" id="cap-w2-0">the</span> <span class="cap-word" id="cap-w2-1">whole</span> <span class="cap-word" id="cap-w2-2">video</span></div></div>
+      <div class="cap-group" id="cap-g3"><div class="cap-pill" id="cap-p3" style="font-size: 72px"><span class="cap-word" id="cap-w3-0">editor</span> <span class="cap-word" id="cap-w3-1">for</span> <span class="cap-word" id="cap-w3-2">me.</span></div></div>
+      <div class="cap-group" id="cap-g4"><div class="cap-pill" id="cap-p4" style="font-size: 72px"><span class="cap-word" id="cap-w4-0">I</span> <span class="cap-word" id="cap-w4-1">didn&#x27;t</span> <span class="cap-word" id="cap-w4-2">type</span></div></div>
+      <div class="cap-group" id="cap-g5"><div class="cap-pill" id="cap-p5" style="font-size: 71px"><span class="cap-word" id="cap-w5-0">a</span> <span class="cap-word" id="cap-w5-1">single</span> <span class="cap-word" id="cap-w5-2">command.</span></div></div>
+      <div class="cap-group" id="cap-g6"><div class="cap-pill" id="cap-p6" style="font-size: 72px"><span class="cap-word" id="cap-w6-0">I</span> <span class="cap-word" id="cap-w6-1">saw</span> <span class="cap-word" id="cap-w6-2">a</span> <span class="cap-word" id="cap-w6-3">creator</span></div></div>
+      <div class="cap-group" id="cap-g7"><div class="cap-pill" id="cap-p7" style="font-size: 72px"><span class="cap-word" id="cap-w7-0">share</span> <span class="cap-word" id="cap-w7-1">the</span> <span class="cap-word" id="cap-w7-2">setup,</span></div></div>
+      <div class="cap-group" id="cap-g8"><div class="cap-pill" id="cap-p8" style="font-size: 72px"><span class="cap-word" id="cap-w8-0">so</span> <span class="cap-word" id="cap-w8-1">I</span> <span class="cap-word" id="cap-w8-2">tried</span> <span class="cap-word" id="cap-w8-3">it</span></div></div>
+      <div class="cap-group" id="cap-g9"><div class="cap-pill" id="cap-p9" style="font-size: 72px"><span class="cap-word" id="cap-w9-0">because</span> <span class="cap-word" id="cap-w9-1">I</span> <span class="cap-word" id="cap-w9-2">didn&#x27;t</span></div></div>
+      <div class="cap-group" id="cap-g10"><div class="cap-pill" id="cap-p10" style="font-size: 72px"><span class="cap-word" id="cap-w10-0">feel</span> <span class="cap-word" id="cap-w10-1">like</span> <span class="cap-word" id="cap-w10-2">buying</span></div></div>
+      <div class="cap-group" id="cap-g11"><div class="cap-pill" id="cap-p11" style="font-size: 70px"><span class="cap-word" id="cap-w11-0">a</span> <span class="cap-word" id="cap-w11-1">brand</span> <span class="cap-word" id="cap-w11-2">new</span> <span class="cap-word" id="cap-w11-3">setup.</span></div></div>
+      <div class="cap-group" id="cap-g12"><div class="cap-pill" id="cap-p12" style="font-size: 72px"><span class="cap-word" id="cap-w12-0">It&#x27;s</span> <span class="cap-word" id="cap-w12-1">supposed</span></div></div>
+      <div class="cap-group" id="cap-g13"><div class="cap-pill" id="cap-p13" style="font-size: 72px"><span class="cap-word" id="cap-w13-0">to</span> <span class="cap-word" id="cap-w13-1">cut</span> <span class="cap-word" id="cap-w13-2">my</span> <span class="cap-word" id="cap-w13-3">retakes,</span></div></div>
+      <div class="cap-group" id="cap-g14"><div class="cap-pill" id="cap-p14" style="font-size: 72px"><span class="cap-word" id="cap-w14-0">add</span> <span class="cap-word" id="cap-w14-1">captions,</span></div></div>
+      <div class="cap-group" id="cap-g15"><div class="cap-pill" id="cap-p15" style="font-size: 70px"><span class="cap-word" id="cap-w15-0">and</span> <span class="cap-word" id="cap-w15-1">learn</span> <span class="cap-word" id="cap-w15-2">my</span> <span class="cap-word" id="cap-w15-3">style.</span></div></div>
+      <div class="cap-group" id="cap-g16"><div class="cap-pill" id="cap-p16" style="font-size: 72px"><span class="cap-word" id="cap-w16-0">Here&#x27;s</span> <span class="cap-word" id="cap-w16-1">the</span></div></div>
+      <div class="cap-group" id="cap-g17"><div class="cap-pill" id="cap-p17" style="font-size: 68px"><span class="cap-word" id="cap-w17-0">honest</span> <span class="cap-word" id="cap-w17-1">part</span> <span class="cap-word" id="cap-w17-2">though.</span></div></div>
+      <div class="cap-group" id="cap-g18"><div class="cap-pill" id="cap-p18" style="font-size: 72px"><span class="cap-word" id="cap-w18-0">I</span> <span class="cap-word" id="cap-w18-1">haven&#x27;t</span> <span class="cap-word" id="cap-w18-2">edited</span></div></div>
+      <div class="cap-group" id="cap-g19"><div class="cap-pill" id="cap-p19" style="font-size: 72px"><span class="cap-word" id="cap-w19-0">a</span> <span class="cap-word" id="cap-w19-1">real</span> <span class="cap-word" id="cap-w19-2">reel</span></div></div>
+      <div class="cap-group" id="cap-g20"><div class="cap-pill" id="cap-p20" style="font-size: 72px"><span class="cap-word" id="cap-w20-0">with</span> <span class="cap-word" id="cap-w20-1">it</span> <span class="cap-word" id="cap-w20-2">yet.</span></div></div>
+      <div class="cap-group" id="cap-g21"><div class="cap-pill" id="cap-p21" style="font-size: 72px"><span class="cap-word" id="cap-w21-0">This</span> <span class="cap-word" id="cap-w21-1">week</span> <span class="cap-word" id="cap-w21-2">I&#x27;m</span></div></div>
+      <div class="cap-group" id="cap-g22"><div class="cap-pill" id="cap-p22" style="font-size: 72px"><span class="cap-word" id="cap-w22-0">testing</span> <span class="cap-word" id="cap-w22-1">it</span> <span class="cap-word" id="cap-w22-2">out</span> <span class="cap-word" id="cap-w22-3">on</span></div></div>
+      <div class="cap-group" id="cap-g23"><div class="cap-pill" id="cap-p23" style="font-size: 61px"><span class="cap-word" id="cap-w23-0">my</span> <span class="cap-word" id="cap-w23-1">own</span> <span class="cap-word" id="cap-w23-2">messy</span> <span class="cap-word" id="cap-w23-3">takes.</span></div></div>
+      <div class="cap-group" id="cap-g24"><div class="cap-pill" id="cap-p24" style="font-size: 71px"><span class="cap-word" id="cap-w24-0">So</span> <span class="cap-word" id="cap-w24-1">comment</span> <span class="cap-word cap-emph" id="cap-w24-2">EDIT</span></div></div>
+      <div class="cap-group" id="cap-g25"><div class="cap-pill" id="cap-p25" style="font-size: 72px"><span class="cap-word" id="cap-w25-0">and</span> <span class="cap-word" id="cap-w25-1">I&#x27;ll</span> <span class="cap-word" id="cap-w25-2">send</span> <span class="cap-word" id="cap-w25-3">you</span></div></div>
+      <div class="cap-group" id="cap-g26"><div class="cap-pill" id="cap-p26" style="font-size: 72px"><span class="cap-word" id="cap-w26-0">my</span> <span class="cap-word" id="cap-w26-1">waitlist</span> <span class="cap-word" id="cap-w26-2">so</span> <span class="cap-word" id="cap-w26-3">you</span></div></div>
+      <div class="cap-group" id="cap-g27"><div class="cap-pill" id="cap-p27" style="font-size: 72px"><span class="cap-word" id="cap-w27-0">can</span> <span class="cap-word" id="cap-w27-1">get</span> <span class="cap-word" id="cap-w27-2">my</span> <span class="cap-word" id="cap-w27-3">honest</span></div></div>
+      <div class="cap-group" id="cap-g28"><div class="cap-pill" id="cap-p28" style="font-size: 72px"><span class="cap-word" id="cap-w28-0">results</span> <span class="cap-word" id="cap-w28-1">before</span></div></div>
+      <div class="cap-group" id="cap-g29"><div class="cap-pill" id="cap-p29" style="font-size: 72px"><span class="cap-word" id="cap-w29-0">anyone</span> <span class="cap-word" id="cap-w29-1">else</span> <span class="cap-word" id="cap-w29-2">does.</span></div></div>
+    </div>
+  </div>
+  <script>
+    const GROUPS = [{"start": 0.1, "end": 2.12, "words": [[0.1, 0.361], [0.361, 0.935], [0.935, 1.333], [1.333, 1.995]]}, {"start": 2.12, "end": 3.318, "words": [[2.18, 2.512], [2.512, 2.826], [2.826, 3.01], [3.16, 3.318]]}, {"start": 3.318, "end": 4.3, "words": [[3.318, 3.492], [3.492, 3.888], [3.888, 4.3]]}, {"start": 4.3, "end": 5.43, "words": [[4.3, 4.664], [4.664, 4.87], [5.01, 5.17]]}, {"start": 5.43, "end": 6.285, "words": [[5.49, 5.742], [5.742, 6.064], [6.064, 6.285]]}, {"start": 6.285, "end": 7.163, "words": [[6.285, 6.386], [6.386, 6.607], [6.607, 7.01]]}, {"start": 7.163, "end": 8.469, "words": [[7.223, 7.491], [7.491, 7.878], [7.878, 8.147], [8.147, 8.469]]}, {"start": 8.469, "end": 9.853, "words": [[8.469, 8.984], [8.984, 9.285], [9.285, 9.693]]}, {"start": 9.853, "end": 10.676, "words": [[9.913, 10.167], [10.167, 10.294], [10.294, 10.567], [10.567, 10.676]]}, {"start": 10.676, "end": 11.221, "words": [[10.676, 10.894], [10.894, 11.021], [11.021, 11.221]]}, {"start": 11.221, "end": 12.111, "words": [[11.221, 11.348], [11.348, 11.493], [11.683, 12.111]]}, {"start": 12.111, "end": 13.11, "words": [[12.111, 12.278], [12.278, 12.464], [12.464, 12.65], [12.65, 13.003]]}, {"start": 13.11, "end": 14.125, "words": [[13.17, 13.67], [13.67, 14.125]]}, {"start": 14.125, "end": 15.672, "words": [[14.125, 14.444], [14.444, 14.74], [14.74, 14.99], [14.99, 15.672]]}, {"start": 15.672, "end": 16.377, "words": [[15.672, 15.831], [15.831, 16.377]]}, {"start": 16.377, "end": 17.442, "words": [[16.377, 16.514], [16.514, 16.696], [16.696, 16.923], [16.923, 17.31]]}, {"start": 17.442, "end": 18.121, "words": [[17.502, 18.033], [18.033, 18.121]]}, {"start": 18.121, "end": 19.052, "words": [[18.121, 18.387], [18.387, 18.634], [18.634, 18.882]]}, {"start": 19.052, "end": 20.302, "words": [[19.112, 19.383], [19.383, 19.752], [19.752, 20.142]]}, {"start": 20.302, "end": 21.836, "words": [[20.362, 20.688], [20.688, 21.262], [21.262, 21.836]]}, {"start": 21.836, "end": 23.453, "words": [[21.836, 22.357], [22.357, 22.723], [22.723, 23.192]]}, {"start": 23.453, "end": 24.328, "words": [[23.513, 23.95], [23.95, 24.149], [24.149, 24.328]]}, {"start": 24.328, "end": 25.609, "words": [[24.328, 24.686], [24.686, 24.944], [24.944, 25.183], [25.343, 25.609]]}, {"start": 25.609, "end": 27.003, "words": [[25.609, 25.761], [25.761, 26.084], [26.084, 26.464], [26.464, 26.863]]}, {"start": 27.003, "end": 28.231, "words": [[27.063, 27.34], [27.34, 27.756], [27.756, 28.231]]}, {"start": 28.231, "end": 29.32, "words": [[28.231, 28.469], [28.469, 28.806], [28.806, 29.043], [29.043, 29.32]]}, {"start": 29.32, "end": 30.627, "words": [[29.32, 29.598], [29.598, 30.132], [30.132, 30.41], [30.41, 30.627]]}, {"start": 30.627, "end": 31.637, "words": [[30.627, 30.806], [30.806, 30.984], [30.984, 31.221], [31.221, 31.637]]}, {"start": 31.637, "end": 32.813, "words": [[31.637, 32.073], [32.283, 32.673]]}, {"start": 32.813, "end": 34.542, "words": [[32.873, 33.483], [33.483, 33.788], [33.788, 34.073]]}];
+    const DURATION = 34.542;
+    const tl = gsap.timeline({ paused: true });
+    GROUPS.forEach((g, gi) => {
+      const group = document.getElementById("cap-g" + gi);
+      const pill = document.getElementById("cap-p" + gi);
+      tl.set(group, { visibility: "visible" }, 0);
+      tl.fromTo(pill, { opacity: 0, scale: 0.9 },
+        { opacity: 1, scale: 1, duration: 0.12, ease: "power2.out" }, g.start);
+      g.words.forEach((w, wi) => {
+        const el = document.getElementById("cap-w" + gi + "-" + wi);
+        tl.set(el, { className: el.className.replace(/ is-(active|spoken)/g, "") }, g.start);
+        tl.set(el, { className: el.className + " is-active" }, w[0]);
+        const next = g.words[wi + 1];
+        tl.set(el, { className: el.className + " is-spoken" }, next ? next[0] : Math.min(g.end, w[1] + 0.1));
+      });
+      const out = Math.max(g.start + 0.13, g.end - 0.08);
+      tl.to(pill, { opacity: 0, duration: g.end - out, ease: "power2.in" }, out);
+      tl.set(group, { visibility: "hidden" }, g.end);
+    });
+    tl.to({}, { duration: DURATION }, 0);
+    window.__timelines["captions"] = tl;
+  </script>
+</template>
