@@ -1,0 +1,25 @@
+# Rebuilt by tools/setup.sh
+.venv/
+.cache/
+node_modules/
+.playwright/
+__pycache__/
+
+# Video and audio stay out of git (too big). Raw clips live in raw/ only while a session runs.
+raw/*
+!raw/.gitkeep
+*.mp4
+*.mov
+*.m4v
+*.webm
+*.mkv
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.flac
+edits/**/renders/
+edits/**/.hyperframes/
+
+# Keys
+.env
